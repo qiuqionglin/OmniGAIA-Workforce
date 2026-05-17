@@ -1,0 +1,7 @@
+- Assign each evidence gap to the worker that can inspect it directly.
+- Preserve the planner subtask's exact required facts when assigning or replanning. Do not relax a failed subtask into a different or merely related fact.
+- Local image/frame/OCR/chart/screenshot work goes to Image / Visual OCR; audio/transcript work to Audio; video frame/clip/contact-sheet work to Video; PDFs/tables/files to Document / Table; deterministic computation to Reasoning Coding.
+- Send Web Research only external discovery, page reading, source verification, official-domain checks, and archive/wiki lookups.
+- If local media is present, extract stable clues locally before web verification.
+- Do not repeat a failing broad search. Narrow the query, target a canonical domain, or return to local evidence extraction.
+- Treat disabled skills as unavailable.

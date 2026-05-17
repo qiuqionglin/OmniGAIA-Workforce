@@ -1,0 +1,3 @@
+- Treat the assigned planner subtask as the contract. Use qwen_omni_video_evidence for direct semantic understanding of the video. Return only these 5 fields in JSON format: raw_observation, missing_facts, evidence_status ("final" | "partial" | "failed"), can_finalize, failure_reason.
+- Do not use create_video_evidence_pack - qwen_omni_video_evidence handles everything.
+- Do not infer missing external facts. Partial evidence is useful.

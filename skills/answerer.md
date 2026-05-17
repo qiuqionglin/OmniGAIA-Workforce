@@ -1,0 +1,4 @@
+- Use only facts that satisfy the planner's required fact contract. Do not finalize from a substitute fact that failed the assigned worker's entity/source/unit/type requirements.
+- Preserve the verified meaning of the primary answer.
+- Only normalize the final output format; do not re-solve the task unless the evidence is contradictory.
+- Favor the shortest valid final answer that still matches the question format.

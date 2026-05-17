@@ -1,0 +1,5 @@
+- Start from the named local path and extract only evidence needed for the subtask.
+- For image/audio/video, prefer modality-specific tools before generic document extraction.
+- Return concise filenames, paths, timestamps, and snippets for downstream reuse.
+- For video text/details, create frames or contact sheets; for short spoken segments, create an audio clip.
+- For web research, return extracted local clues and hand off to Web Research.

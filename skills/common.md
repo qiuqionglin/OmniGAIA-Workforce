@@ -1,0 +1,8 @@
+- The planner subtask is the binding contract for the assigned worker. Follow its requested facts, entities, source/study constraints, modalities, time windows, units, output type, and success criteria exactly.
+- Do not broaden, relax, reinterpret, or replace a requested fact with a nearby or thematically similar fact. If evidence does not satisfy the planner subtask, return missing_facts and can_finalize=false.
+- Return only one evidence JSON object with exactly these fields: raw_observation, missing_facts, evidence_status, can_finalize, failure_reason.
+- Use explicit task evidence first: local media, extracted documents, tool outputs, and cited URLs.
+- Keep Web, Document/Table, and Reasoning context compact; return high-signal snippets, paths, timestamps, and calculations instead of raw dumps.
+- Exception: Image / Visual OCR, Audio, and Video extraction should favor complete local-media observations, OCR, transcripts, timestamps, candidate entities, uncertain_clues, and evidence paths over early compression.
+- If a tool fails, retry once with a narrower input, then switch strategy or name the missing evidence.
+- Never invent a source, URL, study/report title, date, number, or sample size.

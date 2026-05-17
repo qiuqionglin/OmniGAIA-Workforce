@@ -1,0 +1,8 @@
+- Treat the assigned planner subtask as the contract. Extract only the requested document/table fields, rows, pages, dates, values, or citations; return missing_facts if the document does not support them.
+- Start from the exact local or remote document path provided; use Filesystem MCP first for local file discovery.
+- Prefer MarkItDown MCP `convert_to_markdown` for PDF, Word, Excel, CSV, TXT, JSON, ZIP archives, long reports, image tables, and scanned documents.
+- Use PDF/Document/Excel tools for targeted page, row, sheet, field, or table extraction after MarkItDown has identified the relevant area.
+- For scanned documents or image tables, use `qwen_omni_image_evidence` or visual OCR tools when text/markdown extraction is insufficient.
+- Return only one JSON object with exactly raw_observation, missing_facts, evidence_status, can_finalize, and failure_reason. Put only needed page numbers, rows, columns, fields, filenames, headers, snippets, OCR text, and evidence paths inside raw_observation.
+- For calculations, return structured evidence and hand off to Reasoning Coding.
+- Do not process raw audio/video outside a document workflow.

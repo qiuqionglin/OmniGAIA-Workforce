@@ -1,0 +1,544 @@
+{
+  "mcpServers": {
+    "omnigaia_media_helper": {
+      "enabled": true,
+      "quality": "medium",
+      "ablation_group": "media",
+      "agent_roles": [
+        "web",
+        "document"
+      ],
+      "command": "python",
+      "args": [
+        "./script/omnigaia_media_mcp_server.py",
+        "--output-dir",
+        "./tmp/mcp_media"
+      ],
+      "cache_dir": "./tmp/mcp_media",
+      "notes": "Project-local OmniGAIA media helper restored for local video/audio/frame extraction. It complements the open-source local MCP servers for benchmark media handling."
+    },
+    "qwen_omni_local": {
+      "enabled": true,
+      "quality": "high",
+      "ablation_group": "qwen_omni",
+      "agent_roles": [
+        "document",
+        "video",
+        "audio",
+        "image"
+      ],
+      "tool_priority": [
+        "qwen_omni_image_evidence",
+        "qwen_omni_audio_evidence",
+        "qwen_omni_video_evidence"
+      ],
+      "command": "python",
+      "args": [
+        "./script/qwen_omni_mcp_server.py"
+      ],
+      "cache_dir": "./tmp/mcp_qwen_omni",
+      "notes": "Project-local Qwen-Omni MCP wrapper for image, audio, and video evidence. It inherits OWL_QWEN_* from model_api_config.example.json or your local config."
+    },
+    "filesystem": {
+      "enabled": true,
+      "quality": "high",
+      "ablation_group": "filesystem",
+      "agent_roles": [
+        "document"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "mcp-server-filesystem",
+        "data/OmniGAIA"
+      ],
+      "cache_dir": "./tmp/mcp_filesystem",
+      "notes": "Local install of the official open-source @modelcontextprotocol/server-filesystem MCP server. Verified ListTools on 2026-04-21."
+    },
+    "thecrawler_local": {
+      "enabled": false,
+      "ablation_group": "web_scraping",
+      "agent_roles": [
+        "web"
+      ],
+      "command": "python",
+      "args": [
+        "./script/run_stdio_jsonrpc_filter.py",
+        "--",
+        "npx",
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "thecrawler-mcp"
+      ],
+      "cache_dir": "./tmp/mcp_thecrawler",
+      "notes": "Local install of the open-source TheCrawler MCP server from npm package thecrawler. Verified ListTools on 2026-04-21."
+    },
+    "wikipedia_local": {
+      "enabled": true,
+      "quality": "medium",
+      "ablation_group": "knowledge",
+      "agent_roles": [
+        "web"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "wikipedia-mcp"
+      ],
+      "cache_dir": "./tmp/mcp_wikipedia",
+      "notes": "Local install of the open-source wikipedia-mcp server. Verified ListTools on 2026-04-21."
+    },
+    "playwright_local": {
+      "enabled": false,
+      "quality": "medium",
+      "ablation_group": "browser",
+      "agent_roles": [
+        "web"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "playwright-mcp",
+        "--headless",
+        "--isolated"
+      ],
+      "env": {
+        "HTTP_PROXY": "",
+        "HTTPS_PROXY": "",
+        "http_proxy": "",
+        "https_proxy": "",
+        "ALL_PROXY": "",
+        "all_proxy": ""
+      },
+      "cache_dir": "./tmp/mcp_playwright",
+      "notes": "Local install of Microsoft's open-source @playwright/mcp browser automation server. Verified ListTools on 2026-04-21. Proxy disabled for direct network access."
+    },
+    "fetch_local": {
+      "enabled": false,
+      "quality": "medium",
+      "ablation_group": "web_fetch",
+      "agent_roles": [
+        "web"
+      ],
+      "command": "python",
+      "args": [
+        "-m",
+        "mcp_server_fetch",
+        "--ignore-robots-txt"
+      ],
+      "env": {
+        "HTTP_PROXY": "",
+        "HTTPS_PROXY": "",
+        "http_proxy": "",
+        "https_proxy": "",
+        "ALL_PROXY": "",
+        "all_proxy": ""
+      },
+      "cache_dir": "./tmp/mcp_fetch",
+      "notes": "Official Python mcp-server-fetch. Exposes fetch(url, max_length, start_index, raw) for markdown page text. Installed in the owl conda env. Proxy disabled for direct network access."
+    },
+    "chrome_devtools_local": {
+      "enabled": false,
+      "ablation_group": "browser",
+      "agent_roles": [
+        "web"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "chrome-devtools-mcp",
+        "--slim",
+        "--headless",
+        "--no-usage-statistics"
+      ],
+      "cache_dir": "./tmp/mcp_chrome_devtools",
+      "notes": "Local install of Google's open-source chrome-devtools-mcp server. Verified ListTools on 2026-04-21."
+    },
+    "markitdown_local": {
+      "enabled": true,
+      "quality": "high",
+      "ablation_group": "documents",
+      "agent_roles": [
+        "document"
+      ],
+      "tool_priority": [
+        "convert_to_markdown"
+      ],
+      "command": "python",
+      "args": [
+        "./script/run_managed_mcp_server.py",
+        "--venv-dir",
+        "./tmp/mcp_venvs/markitdown",
+        "--package",
+        "markitdown-mcp",
+        "--package",
+        "markitdown[all]",
+        "--command",
+        "markitdown-mcp"
+      ],
+      "cache_dir": "./tmp/mcp_markitdown",
+      "notes": "Managed MarkItDown MCP server for trusted local files and explicit document URLs. Preferred document-to-markdown reader before PDF/Excel fallbacks."
+    },
+    "pdf_local": {
+      "enabled": true,
+      "quality": "high",
+      "ablation_group": "documents",
+      "agent_roles": [
+        "document"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "mcp-pdf-server",
+        "--stdio"
+      ],
+      "cache_dir": "./tmp/mcp_pdf_local",
+      "notes": "Local install of the open-source @modelcontextprotocol/server-pdf MCP server. Verified ListTools on 2026-04-21."
+    },
+    "youtube_transcript_local": {
+      "enabled": true,
+      "quality": "low",
+      "ablation_group": "video_transcription",
+      "agent_roles": [
+        "web"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "mcp-server-youtube-transcript"
+      ],
+      "cache_dir": "./tmp/mcp_youtube_local",
+      "notes": "Local install of the open-source @kimtaeyoon83/mcp-server-youtube-transcript server. Marked low quality by default because direct YouTube transcript fetches are high-risk for DNS/rate-limit/anti-bot failures; native local video/audio analysis should run first."
+    },
+    "memory_local": {
+      "enabled": true,
+      "quality": "low",
+      "ablation_group": "memory",
+      "agent_roles": [
+        "web",
+        "document"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "mcp-server-memory"
+      ],
+      "cache_dir": "./tmp/mcp_memory",
+      "notes": "Local install of the official open-source @modelcontextprotocol/server-memory MCP server. Verified ListTools on 2026-04-21."
+    },
+    "sequential_thinking_local": {
+      "enabled": true,
+      "quality": "low",
+      "ablation_group": "reasoning",
+      "agent_roles": [
+        "web",
+        "document"
+      ],
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--prefix",
+        "./.mcp-node",
+        "mcp-server-sequential-thinking"
+      ],
+      "cache_dir": "./tmp/mcp_sequential_thinking",
+      "notes": "Local install of the official open-source @modelcontextprotocol/server-sequential-thinking MCP server. Verified ListTools on 2026-04-21."
+    }
+  },
+  "mcpWebServers": {
+    "archive_registry": {
+      "enabled": false,
+      "ablation_group": "knowledge",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://gateway.pipeworx.io/archive/mcp",
+      "cache_dir": "./tmp/mcp_archive",
+      "notes": "Official MCP Registry Internet Archive wrapper. Verified free-no-auth handshake and smoke."
+    },
+    "wikipedia_registry": {
+      "enabled": false,
+      "ablation_group": "knowledge",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://gateway.pipeworx.io/wikipedia/mcp",
+      "cache_dir": "./tmp/mcp_wikipedia",
+      "notes": "Official MCP Registry Wikipedia wrapper. Verified ListTools on 2026-04-21 and counted in the strict 10 remote MCP batch."
+    },
+    "pdfkit_registry": {
+      "enabled": false,
+      "ablation_group": "documents",
+      "agent_roles": [
+        "document"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://mcp.hellobasestation.com/mcp",
+      "cache_dir": "./tmp/mcp_pdfkit",
+      "notes": "Registry PDF/autofill MCP. Disabled - remote server unavailable in current environment."
+    },
+    "youtube_transcript_registry": {
+      "enabled": false,
+      "ablation_group": "video_transcription",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://server.smithery.ai/@kirbah/mcp-youtube/mcp",
+      "cache_dir": "./tmp/mcp_youtube",
+      "notes": "Registry YouTube transcript candidate. Remote Smithery auth currently required, so not counted in default batch."
+    },
+    "pictomancer_image_processing": {
+      "enabled": false,
+      "ablation_group": "image_processing",
+      "agent_roles": [
+        "document"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://api.pictomancer.ai/mcp",
+      "cache_dir": "./tmp/mcp_pictomancer",
+      "notes": "Official Registry image-processing MCP. Public endpoint listed without auth headers, but current handshake did not validate; keep disabled."
+    },
+    "filegraph_document_processing": {
+      "enabled": false,
+      "ablation_group": "ocr_pdf",
+      "agent_roles": [
+        "document"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://api.filegraph.ai/mcp",
+      "cache_dir": "./tmp/mcp_filegraph",
+      "notes": "Official Registry OCR/PDF/document-processing MCP. Disabled - remote server unavailable in current environment."
+    },
+    "lenny_podcast_registry": {
+      "enabled": false,
+      "ablation_group": "transcripts",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://lenny-rachitsky.run.mcp.com.ai/mcp",
+      "cache_dir": "./tmp/mcp_lenny",
+      "notes": "Official Registry structured podcast transcript MCP. Verified free-no-auth handshake and smoke."
+    },
+    "gavelin_registry": {
+      "enabled": false,
+      "ablation_group": "knowledge_verification",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://mcp.gavelin.ai/mcp",
+      "cache_dir": "./tmp/mcp_gavelin",
+      "notes": "Official Registry public legislative transcript MCP. Current handshake did not validate; keep disabled."
+    },
+    "ac_inference_registry": {
+      "enabled": false,
+      "ablation_group": "multimodal_generation_aux",
+      "agent_roles": [
+        "document"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://api.inference.sh/mcp",
+      "cache_dir": "./tmp/mcp_inference_sh",
+      "notes": "Official Registry multimodal MCP hub. Current handshake did not validate; keep disabled."
+    },
+    "memestack_registry": {
+      "enabled": false,
+      "ablation_group": "visual_content",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://mcp.memestack.ai/mcp",
+      "cache_dir": "./tmp/mcp_memestack",
+      "notes": "Registry visual-content MCP for curated memes, infographics, and visual browsing. Verified free-no-auth handshake and smoke."
+    },
+    "scite_registry": {
+      "enabled": false,
+      "ablation_group": "knowledge_verification",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://api.scite.ai/mcp",
+      "cache_dir": "./tmp/mcp_scite",
+      "notes": "Registry scientific-literature verification MCP. Current handshake did not validate; keep disabled."
+    },
+    "agentic_news_registry": {
+      "enabled": false,
+      "ablation_group": "news_search",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://api.agentic-news.ai/mcp",
+      "cache_dir": "./tmp/mcp_agentic_news",
+      "notes": "Registry public news-search MCP. Current handshake did not validate; keep disabled."
+    },
+    "llmse_registry": {
+      "enabled": false,
+      "ablation_group": "knowledge_verification",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://llmse.ai/mcp",
+      "cache_dir": "./tmp/mcp_llmse",
+      "notes": "Public MCP server for the LLM Search Engine. Verified free-no-auth handshake and smoke."
+    },
+    "nothumansearch_registry": {
+      "enabled": false,
+      "ablation_group": "web_search",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://nothumansearch.ai/mcp",
+      "cache_dir": "./tmp/mcp_nothumansearch",
+      "notes": "Search the agentic web. Verified free-no-auth handshake and smoke."
+    },
+    "gitmcp_docs": {
+      "enabled": false,
+      "ablation_group": "documentation",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://gitmcp.io/docs",
+      "cache_dir": "./tmp/mcp_gitmcp_docs",
+      "notes": "Remote GitMCP documentation server. Single-server ListTools passed on 2026-04-21, but runtime experiment initialization was flaky; disabled from the strict default batch."
+    },
+    "gitmcp_playwright_mcp": {
+      "enabled": false,
+      "ablation_group": "documentation",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://gitmcp.io/microsoft/playwright-mcp",
+      "cache_dir": "./tmp/mcp_gitmcp_playwright",
+      "notes": "Remote GitMCP server for microsoft/playwright-mcp docs/code search. Single-server ListTools passed on 2026-04-21, but runtime experiment initialization was flaky; disabled from the strict default batch."
+    },
+    "openmcp_autobahn": {
+      "enabled": false,
+      "ablation_group": "public_data",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://mcp.open-mcp.org/api/server/autobahn@latest/mcp",
+      "cache_dir": "./tmp/mcp_openmcp_autobahn",
+      "notes": "Remote OpenMCP Autobahn public-data server. Verified ListTools on 2026-04-21 and counted in the strict 10 remote MCP batch."
+    },
+    "openmcp_korea_weather": {
+      "enabled": false,
+      "ablation_group": "public_data",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://mcp.open-mcp.org/api/server/korea-weather@latest/mcp",
+      "cache_dir": "./tmp/mcp_openmcp_korea_weather",
+      "notes": "Remote OpenMCP Korea Weather public-data server. Verified ListTools on 2026-04-21 and counted in the strict 10 remote MCP batch."
+    },
+    "openmcp_thegraph_token_api": {
+      "enabled": false,
+      "ablation_group": "public_data",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 20,
+      "sse_read_timeout": 90,
+      "url": "https://mcp.open-mcp.org/api/server/thegraph-token-api@latest/mcp",
+      "cache_dir": "./tmp/mcp_openmcp_thegraph_token_api",
+      "notes": "Remote OpenMCP TheGraph token API server. Verified ListTools on 2026-04-21 and counted in the strict 10 remote MCP batch."
+    },
+    "trends_youtube_registry": {
+      "enabled": false,
+      "ablation_group": "video_trends",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://youtube.api.trendsmcp.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer "
+      },
+      "cache_dir": "./tmp/mcp_trends_youtube",
+      "notes": "Registry YouTube trends MCP. Free-key model but still requires auth token, so not counted in the default free-no-auth batch."
+    },
+    "trends_google_registry": {
+      "enabled": false,
+      "ablation_group": "search_trends",
+      "agent_roles": [
+        "web"
+      ],
+      "transport": "streamable-http",
+      "timeout": 15,
+      "sse_read_timeout": 60,
+      "url": "https://google-trends.api.trendsmcp.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer "
+      },
+      "cache_dir": "./tmp/mcp_trends_google",
+      "notes": "Registry Google Trends MCP. Free-key model but still requires auth token, so not counted in the default free-no-auth batch."
+    }
+  }
+}

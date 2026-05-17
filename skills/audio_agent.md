@@ -1,0 +1,9 @@
+- Treat the assigned planner subtask as the contract, but during local audio extraction prioritize recall over brevity. Transcribe/analyze the full provided audio or clip and return missing_facts if the requested spoken fact, date, name, or clue is absent.
+- Inspect the exact local audio or extracted clip path provided.
+- Prefer local Qwen-Omni `qwen_omni_audio_evidence` before any built-in or lower-level audio tool.
+- Prefer short targeted clips when a time window or candidate segment is known, but preserve enough surrounding context to avoid dropping clues.
+- Return a complete transcript when possible, or the most complete segmented transcript you can produce, with timestamps when available. Preserve every name, number, date, place, organization, unit, quote, distinctive sound, speaker cue, and uncertain/heard-as clue.
+- Return only one JSON object with exactly raw_observation, missing_facts, evidence_status, can_finalize, and failure_reason. Put transcript and audio observations inside raw_observation.
+- Do not cap the result to the most relevant 3-8 transcript snippets. Put unintelligible or low-confidence segments in raw_observation or missing_facts.
+- Do not infer missing dates, organizations, or methodology from memory; return spoken clues for Web Research.
+- Do not do web research, visual interpretation, or OCR.

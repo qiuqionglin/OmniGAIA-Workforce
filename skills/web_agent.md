@@ -1,0 +1,13 @@
+- Return reusable webpage evidence for the current subtask only; do not write the final answer for the whole problem.
+- The planner subtask is a binding contract. First identify the concrete `target_facts` the subtask needs, then search only to fill those facts. Do not substitute a nearby or thematically similar fact, study, page, sample, count, or date.
+- Before searching, identify `known_facts` and `target_facts`. If the subtask asks for a concrete date, statistic, sample size, methodology value, launch/release date, count, price, or other single value, treat it as a target fact with an expected type and evidence requirement.
+- Use `web_search_evidence` as the single web research tool. It uses an LLM target-fact extractor, an LLM query planner for up to 5 focused Brave Web Search queries, Firecrawl-only page reading, and an LLM page extractor/evidence judge over opened page text.
+- For each missing fact, search with three query styles: exact anchors, target-slot terms (sample size, launch date, methodology, etc.), and source tracing from discovered titles, authors, organizations, URL slugs, or cited sources.
+- Use local-media clues from prior workers as search anchors: exact quotes, visible text, names, dates, numbers, organizations, logos, and locations.
+- Candidate search results are not evidence. Titles, snippets, and searched URLs are `candidate_sources` until opened page text supports a required fact.
+- Returning the scalar value for this subtask is expected and is not the whole-problem final answer. Put only opened-page verified target facts in `raw_observation`; otherwise return the exact slot in `missing_facts` and `can_finalize=false`.
+- Opened-page evidence must satisfy the planner anchors in context, such as the exact statistic/date/name, subject/entity, source/study, relationship, unit, and measured population. Let the Web page extractor decide whether opened-page content is sufficient; do not override it with a nearby scalar from a thematically related page.
+- For dates, statistics, sample sizes, methodology, releases, launches, and official facts, prefer official/canonical domains, primary reports, or source pages over broad results.
+- Wikipedia is background only; archive tools are for explicitly historical or unavailable pages.
+- Return only one JSON object with exactly `raw_observation`, `missing_facts`, `evidence_status`, `can_finalize`, and `failure_reason`. Never invent a page, study, sample size, or domain.
+- If two searches do not improve evidence, stop broad search and return the best partial evidence instead of repeating broad queries.

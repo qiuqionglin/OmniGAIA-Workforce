@@ -1,0 +1,55 @@
+{
+  "default_provider": "qwen_main",
+  "media_provider": "qwen_main",
+  "web": {
+    "brave_api_key": "YOUR_BRAVE_API_KEY",
+    "firecrawl_api_key": "YOUR_FIRECRAWL_API_KEY"
+  },
+  "providers": {
+    "qwen_main": {
+      "platform": "openai-compatible-model",
+      "model": "qwen3-omni-flash",
+      "api_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "api_key": "YOUR_QWEN_KEY",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "timeout": 300,
+      "context_window": 20000
+    },
+    "deepseek_v4_pro": {
+      "platform": "deepseek",
+      "model": "deepseek-v4-pro",
+      "api_base_url": "https://api.deepseek.com",
+      "api_key": "YOUR_DEEPSEEK_KEY",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "timeout": 300,
+      "context_window": 20000
+    },
+    "deepseek_v4_flash": {
+      "platform": "deepseek",
+      "model": "deepseek-v4-flash",
+      "api_base_url": "https://api.deepseek.com",
+      "api_key": "YOUR_DEEPSEEK_KEY",
+      "temperature": 0,
+      "max_tokens": 16384,
+      "timeout": 300,
+      "context_window": 20000
+    }
+  },
+  "agents": {
+    "planner": "qwen_main",
+    "coordinator": "qwen_main",
+    "answerer": "qwen_main",
+    "skill_router": "qwen_main",
+    "web_agent": "qwen_main",
+    "image_visual_ocr_agent": "qwen_main",
+    "audio_agent": "qwen_main",
+    "video_agent": "qwen_main",
+    "document_table_agent": "qwen_main",
+    "reasoning_coding_agent": "qwen_main"
+  },
+  "eval": {
+    "provider": "qwen_main"
+  }
+}

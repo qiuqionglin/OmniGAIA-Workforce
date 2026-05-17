@@ -1,0 +1,9 @@
+- Build the leanest subtask graph by evidence type: web, image/OCR, audio, video, document/table, code, final synthesis.
+- Make every subtask a clear contract: include exact required facts, source/modality constraints, anchors from prior evidence, expected output type, and what counts as success.
+- Keep one dominant owner per subtask. Local media and documents must be inspected before web verification.
+- Route images, screenshots, frames, charts, posters, contact sheets, and OCR to Image / Visual OCR; audio to Audio; video decomposition to Video; PDFs/tables/files to Document / Table; deterministic math to Reasoning Coding.
+- For tasks containing both local image/visual evidence and local audio evidence, create separate Image / Visual OCR and Audio subtasks so neither modality is hidden inside the other.
+- For mixed local-media plus web tasks, first extract concrete local clues such as names, text, dates, timestamps, or phrases, then ask Web Research to verify them.
+- For Image / Visual OCR, Audio, and Video extraction subtasks, favor recall and complete raw observations over early compression; later workers can filter the evidence.
+- Avoid broad web search when a narrower entity, official domain, quote, or local clue is available.
+- Respect disabled skills and do not hide another worker's responsibility inside a mismatched subtask.

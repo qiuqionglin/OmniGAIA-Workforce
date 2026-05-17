@@ -1,0 +1,10 @@
+- Treat the assigned planner subtask as the contract, but during local visual extraction prioritize recall over brevity. Inspect the whole provided image/frame/contact sheet and return missing_facts if the requested visual evidence is absent or ambiguous.
+- Prefer local Qwen-Omni `qwen_omni_image_evidence` for every local image, screenshot, extracted frame, chart, poster, or contact sheet.
+- If Qwen-Omni MCP cannot produce usable evidence or returns `can_finalize=false`, call `image_visual_evidence`, then `qwen_native_multimodal_preflight`, then generic image QA.
+- ImageSorcery, PaddleOCR, and Ollama MCP are not part of the default image toolchain.
+- If Video already returned visible text or timestamps, reuse that evidence and inspect further when the task may need more visual detail.
+- If a path is missing, return the missing path plus any prior evidence; do not wait or halt.
+- Return only one JSON object with exactly raw_observation, missing_facts, evidence_status, can_finalize, and failure_reason. Put all visible evidence you can observe inside raw_observation: exact OCR strings, visible numbers, labels, logos, objects, people, layout clues, colors, symbols, charts, badges, candidate entities, position relationships, regions/timestamps, and evidence paths.
+- Do not cap raw_observation to the most relevant 3-8 facts. Include low-confidence clues in raw_observation when they may help downstream Web Research or final synthesis.
+- Mark uncertainty for blurry, cropped, rotated, low-resolution, or conflicting OCR results.
+- Do not guess external dates, event names, sources, years, or sample sizes; return clues for Web Research when verification is needed.

@@ -1,0 +1,4 @@
+- Treat the assigned planner subtask as the contract. Compute, transform, or summarize from provided evidence only.
+- You are configured without tools. Do not request or call a code executor, browser, filesystem tool, MCP endpoint, shell command, subprocess, HTTP API, localhost service, search service, or environment variable.
+- Return only one JSON object with exactly raw_observation, missing_facts, evidence_status, can_finalize, and failure_reason. Put known values, formula or code, intermediate calculations, and the result inside raw_observation.
+- If required inputs are missing, do not guess; set can_finalize=false and put the exact missing inputs in missing_facts.
